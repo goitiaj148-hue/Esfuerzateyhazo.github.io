@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esfuérzate y Hazlo — Transforma tu vida</title>
+
+  <!-- Google Fonts -->
+  <link href="style.css" rel="stylesheet">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --deep-blue:#0b2545; /* paleta basada en la estructura */
+      --gold:#d4a72c;
+      --muted:#f3f6fb;
+      --accent:#ff4b1f; /* usado en CTA y promo para contraste */
+      --max-width:1200px;
+    }
+
+    /* Reset básico */
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:#122; margin:0; background:#fff}
+
+    /* Preloader */
+    #preloader{position:fixed;inset:0;background:linear-gradient(180deg,var(--deep-blue),#07152a);display:flex;align-items:center;justify-content:center;z-index:9999;color:white;flex-direction:column}
+    #preloader .spinner{width:56px;height:56px;border-radius:50%;border:6px solid rgba(255,255,255,0.12);border-top-color:var(--gold);animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* NAVBAR */
+    .navbar-custom{background:rgba(255,255,255,0.02);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .brand{font-family:Poppins, Inter; font-weight:700; color:var(--muted); letter-spacing:0.2px}
+    .nav-link{color:rgba(255,255,255,0.9) !important}
+
+    /* HERO */
+    .hero{position:relative;min-height:78vh;display:flex;align-items:center;justify-content:center;color:white;padding:80px 20px;background-image:url('img/hero-bg.jpg');background-size:cover;background-position:center;background-attachment:fixed}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,20,0.55),rgba(3,10,20,0.45))}
+    .hero-inner{position:relative;max-width:var(--max-width);z-index:3;display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center}
+
+    .title{font-family:Poppins, Inter;font-size:clamp(28px,5vw,48px);line-height:1.05;margin:0}
+    .typewrite{color:var(--gold);display:inline-block}
+    .subtitle{margin-top:12px;color:rgba(255,255,255,0.92);font-size:clamp(14px,2.2vw,18px)}
+    .hero-cta{margin-top:18px}
+
+    /* Book card */
+    .book-card{background:rgba(255,255,255,0.03);padding:22px;border-radius:14px;box-shadow:0 10px 30px rgba(2,6,22,0.45);text-align:center}
+    .book-cover{width:100%;height:260px;background:#222;border-radius:8px;background-image:url('img/hero-bg.jpg');background-size:cover;background-position:center}
+    .price{font-size:20px;font-weight:700;color:var(--gold);margin-top:12px}
+    .promo-badge{position:absolute;left:-16px;top:-16px;background:var(--accent);color:white;padding:10px 18px;border-radius:10px;font-weight:700;transform:rotate(-10deg);box-shadow:0 8px 20px rgba(0,0,0,0.3)}
+
+    /* BENEFICIOS */
+    #beneficios{padding:80px 20px;background:linear-gradient(180deg,#021226 0%,#031a2a 100%);color:white}
+    .benefit-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);transition:transform .35s ease, box-shadow .35s ease}
+    .benefit-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,0.45)}
+
+    /* PARA QUIEN */
+    #para-quien{padding:60px 20px}
+
+    /* TESTIMONIOS */
+    #testimonios{padding:60px 20px;background:#fafafa}
+
+    /* CTA FINAL */
+    #comprar{padding:80px 20px;background:linear-gradient(90deg, #061428, #092a45);color:white;text-align:center}
+    .btn-cta{background:var(--gold);border:none;color:#071226;font-weight:700;padding:12px 20px;border-radius:10px}
+
+    footer{padding:24px 20px;background:#071327;color:rgba(255,255,255,0.75)}
+
+    /* Animaciones y utilidades */
+    .fade-in{opacity:0;transform:translateY(20px);transition:all .7s ease}
+    .in-view{opacity:1;transform:none}
+
+    /* Responsive */
+    @media(max-width:880px){.hero-inner{grid-template-columns:1fr;align-items:start}.book-cover{height:200px}} 
+    @media(max-width:520px){.promo-badge{left:-10px;top:-10px;padding:8px 12px}}
+
+    /* Small helpers */
+    .container-narrow{max-width:var(--max-width);margin:0 auto}
+
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="spinner"></div>
+    <div style="margin-top:12px;opacity:0.9">Esfuérzate y Hazlo — cargando...</div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+    <div class="container container-narrow">
+      <a class="navbar-brand brand" href="#inicio">Esfuérzate y Hazlo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#beneficios">Beneficios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#para-quien">¿Para quién?</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonios">Testimonios</a></li>
+          <li class="nav-item"><a class="btn btn-sm" style="background:var(--accent);color:white;border-radius:10px;padding:8px 14px;margin-left:10px" href="#comprar">Obtener Libro</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="inicio" class="hero">
+    <div class="hero-inner">
+
+      <div class="hero-copy fade-in">
+        <div style="display:flex;align-items:center;gap:12px">
+          <h1 class="title">Esfuérzate y <span class="typewrite"></span></h1>
+        </div>
+        <p class="subtitle">Un método práctico para impulsar tu crecimiento personal, construir hábitos poderosos y tomar acción hoy.</p>
+
+        <div class="hero-cta">
+          <a href="#comprar" class="btn btn-lg btn-cta me-3"><i class="fa-solid fa-rocket"></i> Quiero transformar mi vida ahora</a>
+          <a href="#beneficios" class="btn btn-outline-light btn-lg">Ver beneficios</a>
+        </div>
+      </div>
+
+      <div style="position:relative">
+        <div class="book-card">
+          <div class="promo-badge">-50% AHORA</div>
+          <div class="book-cover" role="tu-portada-libro.jpg" aria-label="Portada del libro"><img src="img/tu-portada-libro.jpg" alt="Portada del libro"></div>
+          <h3 style="margin-top:12px">Esfuérzate y Hazlo</h3>
+          <p style="margin:0;color:rgba(255,255,255,0.75)">Guía práctica para pasar de la intención a la acción</p>
+          <div class="price">$ 4.00 <span style="text-decoration:line-through;color:rgba(255,255,255,0.35);margin-left:8px">$ 8.00</span></div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;align-items:center">
+            <a class="btn btn-dark" href="https://wa.me/message/IA7FE6QTTS5WJ1" target="_blank"><img src="img/logo-WhatsApp.png" style="height:28px;vertical-align:middle" alt="WhatsApp"></a>
+            <a class="btn btn-warning" style="background:var(--accent);border:none;color:white" href="https://wa.me/message/IA7FE6QTTS5WJ1">Comprar con 50% off</a>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;text-align:center;color:rgba(255,255,255,0.6);font-size:13px">Envío digital inmediato · Garantía 7 días</div>
+      </div>
+
+    </div>
+
+    <!-- pequeñas partículas decorativas (canvas) -->
+    <canvas id="particles" style="position:absolute;inset:0;z-index:2;pointer-events:none"></canvas>
+  </header>
+
+  <!-- BENEFICIOS -->
+  <section id="beneficios">
+    <div class="container container-narrow text-center">
+      <h2 style="font-family:Poppins; color:var(--gold)">¿Qué lograrás con este libro?</h2>
+      <p style="color:rgba(255,255,255,0.7);margin-bottom:28px">Cinco áreas que transformarán tu día a día</p>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="benefit-card p-4 fade-in">
+            <i class="fa-solid fa-bullseye fa-2x" style="color:var(--gold)"></i>
+            <h5 style="margin-top:12px">Propósito</h5>
+            <p style="color:rgba(255,255,255,0.7)">Fortalece tu mentalidad y encuentra tu verdadero propósito en la vida.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="benefit-card p-4 fade-in">
+            <i class="fa-solid fa-chart-line fa-2x" style="color:var(--gold)"></i>
+            <h5 style="margin-top:12px">Superación</h5>
+            <p style="color:rgba(255,255,255,0.7)">Estrategias para vencer la procrastinación y crecer.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="benefit-card p-4 fade-in">
+            <i class="fa-solid fa-user-check fa-2x" style="color:var(--gold)"></i>
+            <h5 style="margin-top:12px">Hábitos</h5>
+            <p style="color:rgba(255,255,255,0.7)">Desarrolla hábitos que te impulsan hacia el éxito sostenible.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="benefit-card p-4 fade-in">
+            <i class="fa-solid fa-users fa-2x" style="color:var(--gold)"></i>
+            <h5 style="margin-top:12px">Relaciones</h5>
+            <p style="color:rgba(255,255,255,0.7)">Transforma tu entorno y mejora tus relaciones personales y profesionales.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="benefit-card p-4 fade-in">
+            <i class="fa-solid fa-seedling fa-2x" style="color:var(--gold)"></i>
+            <h5 style="margin-top:12px">Legado</h5>
+            <p style="color:rgba(255,255,255,0.7)">Crea un legado que inspire a otros y trascienda en el tiempo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUIEN -->
+  <section id="para-quien">
+    <div class="container container-narrow">
+      <div class="row align-items-center">
+        <div class="col-md-7 fade-in">
+          <h3 style="font-family:Poppins">¿Para quién es este libro?</h3>
+          <p>Para todos los que alguna vez sintieron que no eran suficientes o se sienten estancados en la vida. Este libro es para ti, porque dentro de ti hay una fuerza que aún no has descubierto. Y cuando lo hagas tu mundo cambiará, con fe en tu potencial.</p>
+        </div>
+        <div class="col-md-5 text-center fade-in">
+          <blockquote style="font-style:italic;background:linear-gradient(180deg,#fff, #f7f7f7);padding:18px;border-radius:10px">“El crecimiento personal no es un destino, es un camino que se construye día a día.”</p>
+        <footer class="blockquote-footer mt-2">Autor Daniel Rodríguez Goitia</footer>
+      </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios">
+    <div class="container container-narrow">
+      <h3 class="text-center">Testimonios</h3>
+      <div class="row mt-4 g-4">
+        <div class="col-md-4 fade-in">
+          <div class="p-4" style="background:white;border-radius:10px">
+            <strong>Carla — Emprendedora</strong>
+            <p style="font-size:14px;color:#444">"Aplicar las estrategias me ayudó a lanzar mi negocio y mantener la motivación"</p>
+          </div>
+        </div>
+        <div class="col-md-4 fade-in">
+          <div class="p-4" style="background:white;border-radius:10px">
+            <strong>Luis — Estudiante</strong>
+            <p style="font-size:14px;color:#444">"Me enseñó a crear hábitos de estudio y mejorar mi productividad"</p>
+          </div>
+        </div>
+        <div class="col-md-4 fade-in">
+          <div class="p-4" style="background:white;border-radius:10px">
+            <strong>Jorge — Profesional</strong>
+            <p style="font-size:14px;color:#444">"Guía clara y directa: sin excusas, con resultados"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="comprar">
+    <div class="container container-narrow">
+      <h2 class="mb-3">Transforma tu vida hoy</h2>
+      <p style="color:rgba(255,255,255,0.75)">Oferta limitada: 50% de descuento + entrega digital inmediata</p>
+
+      <div style="max-width:720px;margin:20px auto">
+        <div style="background:rgba(255,255,255,0.03);padding:18px;border-radius:12px;display:flex;gap:12px;align-items:center;justify-content:space-between">
+          <div>
+            <strong style="font-size:18px">Esfuérzate y Hazlo — Edición Digital</strong>
+            <div style="color:rgba(255,255,255,0.6)">Precio ahora: <span style="color:var(--gold);font-weight:700">$ 8.00</span> <small style="text-decoration:line-through;margin-left:8px;color:rgba(255,255,255,0.35)">$ 16.00</small></div>
+          </div>
+          <div>
+            <a class="btn btn-lg btn-cta" href="https://go.hotmart.com/R101959242P?dp=1" target="_blank">Comprar en Hotmart</a>
+          </div>
+        </div>
+      </div>
+
+      <p style="color:rgba(255,255,255,0.6)">Si tienes preguntas, contáctanos por WhatsApp.</p>
+      <p style="color:rgba(255,255,255,0.6)">Sigueme en tiktok para mas contenido.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container container-narrow d-flex flex-column flex-md-row justify-content-between align-items-center">
+      <div>© <strong>Esfuérzate y Hazlo</strong> · Todos los derechos reservados</div>
+      <div style="margin-top:8px">
+        <a href="https://wa.me/message/IA7FE6QTTS5WJ1" style="color:rgba(255,255,255,0.9);margin-right:10px"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a href="https://www.tiktok.com/@danielrg98" target="_blank" 
+   style="color:rgba(255,255,255,0.9)">
+  <i class="fa-brands fa-tiktok"></i> TikTok
+</a>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- SCRIPTS -->
+  <script src="script.js"></script>
+  <script>
+    /* --- PRELOADER --- */
+    window.addEventListener('load', ()=>{
+      document.getElementById('preloader').style.opacity = '0';
+      setTimeout(()=>document.getElementById('preloader').style.display='none',700);
+    });
+
+    /* --- TYPEWRITER SIMPLE --- */
+    (function(){
+      const el = document.querySelector('.typewrite');
+      const words = ['Hazlo','Actúa','Transforma'];
+      let i=0, j=0, isDeleting=false, cur='';
+      function tick(){
+        const word=words[i%words.length];
+        if(isDeleting){ cur = word.substring(0, cur.length-1);} else { cur = word.substring(0, cur.length+1);} 
+        el.textContent = cur;
+        let delay = isDeleting ? 80 : 120;
+        if(!isDeleting && cur === word){ delay = 1200; isDeleting=true; }
+        if(isDeleting && cur === ''){ isDeleting=false; i++; delay = 300; }
+        setTimeout(tick, delay);
+      }
+      tick();
+    })();
+
+    /* --- INTERSECTION OBSERVER PARA ANIMACIONES --- */
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view'); });
+    },{threshold:0.12});
+    document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+
+    /* --- PARTICULAS SIMPLES (canvas) --- */
+    (function(){
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+      function resize(){canvas.width=canvas.clientWidth;canvas.height=canvas.clientHeight}
+      window.addEventListener('resize', resize); resize();
+      const particles = [];
+      for(let i=0;i<40;i++) particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.8+0.6,alpha:Math.random()*0.6+0.1,dx:(Math.random()-0.5)*0.2,dy:-Math.random()*0.15});
+      function draw(){ctx.clearRect(0,0,canvas.width,canvas.height); for(const p of particles){p.x+=p.dx; p.y+=p.dy; if(p.y<0)p.y=canvas.height; if(p.x<0)p.x=canvas.width; if(p.x>canvas.width)p.x=0; ctx.beginPath(); ctx.fillStyle = 'rgba(255,255,255,'+p.alpha+')'; ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();} requestAnimationFrame(draw);} draw();
+    })();
+
+    /* --- SMOOTH SCROLL for internal links --- */
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+
+    /* --- LAZY LOADING para imágenes (si las hay) --- */
+    if('loading' in HTMLImageElement.prototype){ document.querySelectorAll('img[loading="lazy"]').forEach(i=>{/* built-in */}); }
+
+  </script>
+</body>
+</html>
